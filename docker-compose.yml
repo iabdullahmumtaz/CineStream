@@ -1,0 +1,33 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build: ./backend
+    ports:
+      - "6017:6017"
+    environment:
+      PORT: 6017
+      MONGODB_URI: mongodb://mongo:27017/cinestream
+      JWT_SECRET: ${JWT_SECRET:-dev-secret}
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      - mongo
+
+  web:
+    build: ./frontend
+    ports:
+      - "5017:5017"
+    environment:
+      VITE_API_URL: http://localhost:6017
+    depends_on:
+      - api
+
+volumes:
+  mongo_data:
