@@ -1,0 +1,153 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+  transition: background 0.3s;
+}
+
+.navbar.scrolled { background: #141414; }
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--red);
+  letter-spacing: 2px;
+}
+
+.nav-links { display: flex; gap: 1.5rem; align-items: center; }
+.nav-links a { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+.nav-links a:hover { color: white; }
+
+.hero {
+  height: 80vh;
+  min-height: 500px;
+  background-size: cover;
+  background-position: center top;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 3rem 4rem;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20,20,20,0.95) 30%, transparent 70%),
+              linear-gradient(0deg, var(--bg) 0%, transparent 50%);
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 520px; }
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  line-height: 1;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+.hero p { color: var(--muted); margin-bottom: 1.5rem; line-height: 1.5; }
+.hero-actions { display: flex; gap: 0.75rem; }
+
+.row { padding: 0 3rem 2rem; }
+.row h2 { font-size: 1.25rem; margin-bottom: 1rem; font-weight: 600; }
+.row-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+.row-header h2 { margin: 0; }
+.row-controls { display: flex; gap: 0.35rem; }
+.row-controls button { background: rgba(255,255,255,0.15); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.25rem; }
+.poster { position: relative; }
+.progress-bar { position: absolute; bottom: 28px; left: 4px; right: 4px; height: 3px; background: rgba(255,255,255,0.3); border-radius: 2px; }
+.progress-bar span { display: block; height: 100%; background: var(--red); border-radius: 2px; }
+.title-detail-hero { min-height: 60vh; background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: 3rem; }
+
+.carousel {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar { display: none; }
+
+.poster {
+  flex: 0 0 200px;
+  aspect-ratio: 16/9;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+.poster:hover { transform: scale(1.05); z-index: 2; }
+.poster img { width: 100%; height: 100%; object-fit: cover; }
+.poster .title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.5rem;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  font-size: 0.85rem;
+}
+
+.page { padding-top: 80px; min-height: 100vh; }
+.page-header { padding: 2rem 3rem; }
+.page-header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+
+.filters { display: flex; gap: 1rem; padding: 0 3rem 1.5rem; flex-wrap: wrap; }
+.filters select, .filters input { max-width: 200px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 0 3rem 3rem;
+}
+
+.player-wrap {
+  width: 100%;
+  max-height: 70vh;
+  background: black;
+  aspect-ratio: 16/9;
+}
+.player-wrap video { width: 100%; height: 100%; }
+
+.watch-info { padding: 2rem 3rem; max-width: 800px; }
+.watch-info h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+
+.upload-form {
+  max-width: 480px;
+  margin: 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #3d1010 0%, var(--bg) 50%);
+}
+.login-box {
+  width: 400px;
+  padding: 3rem;
+  background: rgba(0,0,0,0.75);
+  border-radius: 8px;
+}
+.login-box h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  color: var(--red);
+  margin-bottom: 1.5rem;
+}
+.login-box form { display: flex; flex-direction: column; gap: 1rem; }
